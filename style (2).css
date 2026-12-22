@@ -1,0 +1,204 @@
+/* PERSONALITY LAB.｜人格研究所
+   原創 CSS 視覺版：不載入外部圖片、字型或素材。
+   與 index.html / script.js 搭配使用。 */
+
+:root{
+  --paper:#f5f1e8;
+  --paper-light:#fbf9f3;
+  --ink:#41463e;
+  --muted:#85877d;
+  --line:#d9d5c9;
+  --green:#87947d;
+  --shadow:0 12px 35px #4c4b3c12;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(ellipse at 12% 8%,#e7e9dc88,transparent 32%),
+  radial-gradient(ellipse at 88% 42%,#eee5d888,transparent 30%),
+  var(--paper);
+  color:var(--ink);
+  font-family:"Noto Serif TC","Microsoft JhengHei",serif;
+}
+button,select{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1120px;margin:auto;padding:0 26px}
+.topbar{
+  min-height:78px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.brand{font:800 15px Arial,sans-serif;letter-spacing:2px}
+.brand small{display:block;font:12px "Microsoft JhengHei",sans-serif;letter-spacing:3px;color:var(--muted);margin-top:6px}
+.nav{display:flex;gap:20px;flex-wrap:wrap}
+.nav button{border:0;background:none;color:#77796f;font-size:13px;padding:9px 0}
+.nav button:hover{color:#333}
+.hero{padding:76px 0 54px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{font:700 11px Arial,sans-serif;letter-spacing:3px;color:#89917f}
+.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.25;letter-spacing:2px;margin:17px 0}
+.hero h1 span{display:block;font:700 16px Arial,sans-serif;letter-spacing:4px;color:#87917d;margin-top:14px}
+.lead{font-size:15px;line-height:2;color:#77796f;max-width:460px}
+.btn{
+  border:0;background:#7f8c75;color:white;border-radius:3px;
+  padding:14px 27px;letter-spacing:2px;font-size:13px;
+  box-shadow:0 5px 14px #59634b22;transition:.2s
+}
+.btn:hover{transform:translateY(-2px);background:#697760}
+.btn.ghost{background:transparent;border:1px solid #9ba18f;color:#68735f;box-shadow:none}
+button:focus-visible,select:focus-visible{outline:2px solid #697760;outline-offset:3px}
+
+/* 首頁原創紙張拼貼：全部由 CSS 與文字符號構成 */
+.hero-art{
+  min-height:350px;position:relative;isolation:isolate;
+  background:linear-gradient(135deg,#e8e9dc,#e5e2d5);
+  border:1px solid #d8d8ca;overflow:hidden;padding:30px;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-art:before{
+  content:"";position:absolute;inset:14px;border:1px solid #c9cbbb;
+  background:repeating-linear-gradient(0deg,transparent 0 27px,#aeb39c18 28px);
+  z-index:-1
+}
+.hero-art:after{
+  content:"HERBARIUM  /  001";position:absolute;right:18px;bottom:13px;
+  font:10px Arial,sans-serif;letter-spacing:2px;color:#7f8975
+}
+.art-note{
+  position:relative;background:#f8f5eb;padding:38px 42px;
+  transform:rotate(-3deg);box-shadow:var(--shadow);text-align:center;max-width:280px;
+  border:1px solid #e5dfcf
+}
+.art-note:before{
+  content:"";position:absolute;width:72px;height:17px;top:-9px;left:38%;
+  background:#c9cdb8b8;transform:rotate(-5deg)
+}
+.art-note strong{font:700 22px Arial,sans-serif;letter-spacing:2px;color:#697760}
+.art-note p{font-size:12px;color:#85877d;line-height:2}
+.leaf{position:absolute;color:#87947d;font-size:65px;opacity:.7;z-index:1}
+.l1{top:15px;left:26px;transform:rotate(-25deg)}
+.l2{right:20px;bottom:10px;transform:rotate(25deg)}
+.sun{position:absolute;right:55px;top:34px;font-size:42px;color:#b39b70}
+.tape{position:absolute;width:70px;height:18px;background:#c9cdb8aa;top:20px;left:45%;transform:rotate(-7deg);z-index:2}
+.section{padding:48px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}
+.section-head h2{font-size:25px;font-weight:500;margin:0}
+.section-head p{font-size:12px;color:var(--muted);margin:0}
+
+/* 八種人格卡片：每張卡依照 JS 指定的色系呈現 */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.person-card{
+  --person-color:#a4ad98;
+  min-height:220px;position:relative;overflow:hidden;isolation:isolate;
+  padding:22px 19px 20px;
+  background:color-mix(in srgb,var(--person-color) 19%,#fbf9f3);
+  border:1px solid color-mix(in srgb,var(--person-color) 42%,#d9d5c9);
+  box-shadow:0 5px 18px #4c4b3c09;
+  transition:transform .22s,box-shadow .22s;
+}
+.person-card:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:var(--shadow)}
+.person-card:before{
+  content:"";position:absolute;z-index:-1;width:130px;height:130px;
+  right:-42px;bottom:-48px;border:1px solid color-mix(in srgb,var(--person-color) 80%,transparent);
+  border-radius:50%;box-shadow:0 0 0 12px #ffffff18,0 0 0 25px #ffffff12
+}
+.person-card:after{
+  content:"❧";position:absolute;right:13px;top:35px;
+  color:color-mix(in srgb,var(--person-color) 75%,#68735f);
+  opacity:.28;font-size:66px;transform:rotate(-24deg);pointer-events:none
+}
+.person-number{font:10px Arial,sans-serif;letter-spacing:2px;color:#77796f}
+.person-symbol{
+  width:45px;height:45px;display:grid;place-items:center;margin:18px 0 13px;
+  border:1px solid color-mix(in srgb,var(--person-color) 60%,#fff);
+  border-radius:50%;background:#ffffff65;color:#59634b;font-size:25px
+}
+.person-card h3{font-size:18px;font-weight:500;margin:0 0 7px;position:relative;z-index:1}
+.person-card>p{font-size:11px;line-height:1.8;color:#77796f;margin:0 0 14px;position:relative;z-index:1}
+.text-button{
+  border:0;border-bottom:1px solid #8b927e;background:transparent;
+  padding:5px 0;color:#59634b;font-size:12px;position:relative;z-index:1
+}
+.person-detail{
+  margin-top:14px;padding-top:12px;border-top:1px solid #77796f40;
+  position:relative;z-index:1
+}
+.person-detail p{font-size:12px;line-height:1.85;color:#62665b;margin:7px 0}
+.person-detail strong{color:#41463e}
+
+/* 測驗、結果與相性 */
+.hidden{display:none!important}
+.quiz-panel,.result-panel,.match-panel{
+  background:var(--paper-light);border:1px solid var(--line);
+  padding:clamp(22px,5vw,48px);box-shadow:var(--shadow);position:relative
+}
+.quiz-panel:before,.result-panel:before,.match-panel:before{
+  content:"";position:absolute;top:12px;right:16px;width:45px;height:15px;
+  background:#d8d8c5a8;transform:rotate(4deg)
+}
+.progress{height:4px;background:#e5e2d8;margin:18px 0 32px}
+.progress span{display:block;height:100%;background:#87947d;transition:width .25s}
+.q-meta{font:700 11px Arial,sans-serif;letter-spacing:2px;color:#929488}
+.question{font-size:23px;line-height:1.65;margin:13px 0 25px}
+.answers{display:grid;gap:10px}
+.answer{
+  display:flex;align-items:center;gap:13px;text-align:left;
+  background:#f5f2e9;border:1px solid #e4e0d5;padding:15px 17px;color:#505449;transition:.15s
+}
+.answer:hover,.answer.selected{border-color:#87947d;background:#edf0e7}
+.answer-letter,.letter{
+  font:700 12px Arial,sans-serif;color:#8a927e;border:1px solid #c6cbbb;
+  border-radius:50%;width:25px;height:25px;display:grid;place-items:center;flex:none
+}
+.quiz-actions{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.result-kicker{font:700 10px Arial,sans-serif;letter-spacing:2px;color:#85877d}
+.result-title{display:flex;align-items:center;gap:13px;margin:14px 0 4px}
+.result-title h2{font-size:30px;font-weight:500;margin:0}
+.result-dot{width:17px;height:17px;border-radius:50%;display:inline-block}
+.result-tag{font-size:13px;color:#77796f}
+.result-panel blockquote{margin:22px 0;padding:18px 22px;background:#eeeee4;border-left:3px solid var(--green);font-size:16px}
+.result-panel>p{font-size:14px;line-height:2}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.result-grid>div{padding:17px;background:#fffefa;border:1px solid var(--line)}
+.result-grid h3{font-size:14px;margin:0 0 8px}
+.result-grid p{font-size:13px;line-height:1.9;color:#73766c;margin:0}
+.research-note{padding:17px 19px;background:#eceee5;border:1px dashed #c7cbbb;line-height:1.9}
+.result-disclaimer{font-size:11px!important;color:var(--muted)}
+.match-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.match-controls label{font-size:12px;color:#77796f}
+.match-controls select{display:block;width:100%;margin-top:8px;padding:12px;background:#f7f5ee;border:1px solid var(--line);color:var(--ink)}
+.match-report{background:#f1efe5;padding:23px;margin-top:18px;border:1px solid #dedbcc}
+.match-score{font:800 48px Arial,sans-serif;color:#78866f}
+.match-score small{font-size:16px}
+.match-label{font-size:12px;color:#77796f;letter-spacing:1px}
+.match-report h3{margin:12px 0 18px;font-size:21px;font-weight:500}
+.match-report h4{font-size:14px;margin:20px 0 8px}
+.match-report p,.match-report li{font-size:13px;line-height:1.9;color:#6f7268}
+.match-report ul{padding-left:22px}
+.match-report>small{display:block;margin-top:15px;color:#85877d}
+.footer{
+  border-top:1px solid var(--line);padding:28px 0 40px;color:#929388;
+  font:11px Arial,sans-serif;letter-spacing:1px;display:flex;justify-content:space-between;gap:15px
+}
+@media(max-width:850px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{gap:25px}
+}
+@media(max-width:760px){
+  .wrap{padding:0 18px}
+  .topbar{align-items:flex-start;flex-direction:column;padding:17px 0}
+  .nav{gap:14px}
+  .hero{grid-template-columns:1fr;padding:48px 0 30px;gap:25px}
+  .hero-art{min-height:240px}
+  .section-head{display:block}
+  .section-head p{margin-top:8px}
+  .result-grid,.match-controls{grid-template-columns:1fr}
+  .question{font-size:19px}
+  .footer{display:block;line-height:2.2}
+}
+@media(max-width:430px){
+  .cards{gap:10px}
+  .person-card{padding:16px 13px;min-height:205px}
+  .person-card h3{font-size:16px}
+  .person-symbol{margin:14px 0 10px}
+  .btn{padding:12px 17px}
+}
