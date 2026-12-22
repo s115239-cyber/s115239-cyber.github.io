@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PERSONALITY LAB.｜人格研究所</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <div class="brand">PERSONALITY LAB.<small>人格研究所</small></div>
+  <nav class="nav"><button onclick="showSection('intro')">首頁</button><button onclick="startQuiz()">開始測驗</button><button onclick="showSection('atlas')">人格圖鑑</button><button onclick="showSection('match')">相性配對</button></nav>
+</header>
+<main>
+<section id="intro" class="hero">
+ <div><div class="eyebrow">A LITTLE STUDY OF YOU · NO.001</div><h1>認識自己，<br>從一個選擇開始。<span>PERSONALITY LAB. / 人格研究所</span></h1><p class="lead">16 道日常情境題，觀察你的思考習慣、社交方式與行動節奏。沒有標準答案，只有一些值得研究的小習慣。</p><button class="btn" onclick="startQuiz()">開始測驗　→</button></div>
+ <div class="hero-art"><span class="leaf l1">❧</span><span class="leaf l2">❦</span><span class="sun">✳</span><span class="tape"></span><div class="art-note"><strong>DISCOVER<br>YOURSELF.</strong><p>把日常的小選擇，<br>拼成一張自己的樣子。</p><span style="font-size:22px;color:#a99b7b">✧　❋　✧</span></div></div>
+</section>
+<section id="quiz" class="section hidden">
+ <div class="section-head"><h2>人格測驗</h2><p>請選擇最接近你平常反應的答案。</p></div>
+ <div class="quiz-panel"><div class="q-meta" id="qmeta">QUESTION 01 / 16</div><div class="progress"><span id="progress" style="width:6.25%"></span></div><h3 class="question" id="question"></h3><div class="answers" id="answers"></div><div class="quiz-actions"><button class="btn ghost" onclick="prevQ()">← 上一題</button><button class="btn" id="nextBtn" onclick="nextQ()">下一題 →</button></div></div>
+</section>
+<section id="result" class="section hidden"><div class="section-head"><h2>你的研究報告</h2><p>這不是診斷，只是一份自我觀察小檔案。</p></div><div class="result-panel" id="resultContent"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" onclick="startQuiz()">重新測驗</button><button class="btn ghost" onclick="showSection('match')">探索人格相性 →</button></div></section>
+<section id="atlas" class="section"><div class="section-head"><h2>八種人格圖鑑</h2><p>點選卡片，看看研究所怎麼描述你。</p></div><div class="cards" id="atlasCards"></div></section>
+<section id="match" class="section"><div class="section-head"><h2>人格相性研究</h2><p>兩種人格相遇，會是互補還是互相困惑？</p></div><div class="match-panel"><p style="font-size:13px;color:#77796f;line-height:1.9;margin-top:0">選擇兩種人格，查看友情相處模式、相處優勢與可能的摩擦。相性分數是趣味設定，不是關係預測。</p><div class="match-controls"><label>人格 A<select id="typeA"></select></label><label>人格 B<select id="typeB"></select></label></div><button class="btn" onclick="showMatch()">分析相性　→</button><div id="matchResult"></div></div></section>
+</main>
+<footer class="footer"><span>PERSONALITY LAB.　|　FOR SELF-EXPLORATION ONLY</span><span>了解自己，也保留改變的自由。</span></footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
